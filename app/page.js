@@ -947,5 +947,11 @@ function HomePage() {
 }
 
 export default function App() {
-  return <HomePage />
+  return (
+    <Suspense fallback={<div className="w-full h-screen bg-gray-900 animate-pulse" />}>
+      <WebSocketProvider>
+        <HomePage />
+      </WebSocketProvider>
+    </Suspense>
+  )
 }
