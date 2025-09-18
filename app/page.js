@@ -1,7 +1,29 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import dynamic from 'next/dynamic'
+
+// Dynamic imports for 3D components
+const PackageCard3D = dynamic(() => import('@/components/3d/PackageCard3D'), { 
+  ssr: false,
+  loading: () => <div className="w-full h-48 bg-gray-800 rounded-lg animate-pulse" />
+})
+const HeroWebGL = dynamic(() => import('@/components/3d/HeroWebGL'), { 
+  ssr: false,
+  loading: () => <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-purple-900/20" />
+})
+const XPBar = dynamic(() => import('@/components/gamification/XPBar'), { 
+  ssr: false,
+  loading: () => <div className="w-full h-16 bg-gray-800 rounded animate-pulse" />
+})
+const AdminDashboard = dynamic(() => import('@/components/admin/AdminDashboard'), { 
+  ssr: false,
+  loading: () => <div className="w-full h-screen bg-gray-900 animate-pulse" />
+})
+const WebSocketProvider = dynamic(() => import('@/components/realtime/WebSocketProvider').then(mod => mod.WebSocketProvider), { 
+  ssr: false 
+})
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
