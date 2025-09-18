@@ -152,6 +152,7 @@ const stats = [
 ]
 
 function HomePage() {
+  const [showAdmin, setShowAdmin] = useState(false)
   const [selectedPackage, setSelectedPackage] = useState(null)
   const [orderDialog, setOrderDialog] = useState(false)
   const [loginDialog, setLoginDialog] = useState(false)
