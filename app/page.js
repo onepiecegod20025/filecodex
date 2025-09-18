@@ -346,19 +346,13 @@ function HomePage() {
 
   const HeroSection = () => (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900/20 to-slate-900">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/5 to-transparent"></div>
-      </div>
+      {/* 3D WebGL Background */}
+      <Suspense fallback={<div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900/20 to-slate-900" />}>
+        <HeroWebGL />
+      </Suspense>
 
-      {/* Hero Image */}
-      <div className="absolute top-20 right-10 w-1/3 h-1/2 opacity-20 hidden lg:block">
-        <img 
-          src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxzb2NpYWwlMjBtZWRpYSUyMG1hcmtldGluZ3xlbnwwfHx8Ymx1ZXwxNzU4MjAzNDcxfDA&ixlib=rb-4.1.0&q=85"
-          alt="Social Media Icons"
-          className="w-full h-full object-cover rounded-lg"
-        />
-      </div>
+      {/* Overlay gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900/50 via-transparent to-slate-900/50 z-10"></div>
 
       <div className="container mx-auto px-4 text-center relative z-10">
         <motion.div
