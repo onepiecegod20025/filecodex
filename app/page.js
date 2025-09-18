@@ -738,6 +738,22 @@ function HomePage() {
     )
   }
 
+  // Check for admin access (simple demo - in production use proper authentication)
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    if (urlParams.get('admin') === 'true') {
+      setShowAdmin(true)
+    }
+  }, [])
+
+  if (showAdmin) {
+    return (
+      <Suspense fallback={<div className="w-full h-screen bg-gray-900 animate-pulse" />}>
+        <AdminDashboard />
+      </Suspense>
+    )
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
