@@ -435,65 +435,18 @@ function HomePage() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
           {packages.map((pkg, index) => (
-            <motion.div
-              key={pkg.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.02, rotateY: 2 }}
-              className="relative"
-            >
-              <Card className={`relative overflow-hidden border-2 ${pkg.popular ? 'border-blue-500 shadow-lg shadow-blue-500/20' : 'border-gray-800'} transition-all duration-300 hover:shadow-xl`}>
-                {pkg.popular && (
-                  <div className="absolute top-0 right-0 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-3 py-1 text-xs font-medium rounded-bl-lg">
-                    Most Popular
-                  </div>
-                )}
-                
-                <CardHeader className="text-center pb-2">
-                  <div className={`w-16 h-16 bg-gradient-to-br ${pkg.gradient} rounded-full flex items-center justify-center mx-auto mb-4`}>
-                    <pkg.icon className="w-8 h-8 text-white" />
-                  </div>
-                  <CardTitle className="text-xl">{pkg.name}</CardTitle>
-                  <CardDescription>Perfect for growth</CardDescription>
-                </CardHeader>
-                
-                <CardContent className="text-center pb-2">
-                  <div className="mb-4">
-                    <div className="text-3xl font-bold text-blue-400">{pkg.points}</div>
-                    <div className="text-sm text-gray-400">Social Points</div>
-                  </div>
-                  
-                  <div className="mb-4">
-                    <span className="text-2xl font-bold">{pkg.price}</span>
-                    <span className="text-gray-400 ml-1">BDT</span>
-                  </div>
-
-                  <ul className="space-y-2 text-sm text-gray-300">
-                    {pkg.features.map((feature, i) => (
-                      <li key={i} className="flex items-center">
-                        <CheckCircle className="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-                
-                <CardFooter>
-                  <Button 
-                    className={`w-full ${pkg.popular ? 'bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700' : ''}`}
-                    onClick={() => {
-                      setSelectedPackage(pkg)
-                      setOrderDialog(true)
-                    }}
-                  >
-                    <Zap className="w-4 h-4 mr-2" />
-                    Get Started
-                  </Button>
-                </CardFooter>
-              </Card>
-            </motion.div>
+            <Suspense key={pkg.id} fallback={
+              <div className="w-full h-96 bg-gray-800 rounded-lg animate-pulse" />
+            }>
+              <PackageCard3D 
+                pkg={pkg} 
+                index={index} 
+                onSelect={(selectedPkg) => {
+                  setSelectedPackage(selectedPkg)
+                  setOrderDialog(true)
+                }}
+              />
+            </Suspense>
           ))}
         </div>
       </div>
