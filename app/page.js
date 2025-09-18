@@ -617,15 +617,12 @@ function HomePage() {
 
             <Card className="border-gray-800">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm text-gray-400">Current Level</CardTitle>
+                <CardTitle className="text-sm text-gray-400">Your Progress</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="flex items-center space-x-2 mb-2">
-                  <div className="text-2xl font-bold text-purple-400">Level {user.level}</div>
-                  <Trophy className="w-5 h-5 text-yellow-400" />
-                </div>
-                <Progress value={(user.xp % 1000) / 10} className="h-2" />
-                <p className="text-sm text-gray-400 mt-1">{user.xp % 1000}/1000 XP to next level</p>
+                <Suspense fallback={<div className="w-full h-16 bg-gray-700 rounded animate-pulse" />}>
+                  <XPBar currentXP={user.xp} level={user.level} />
+                </Suspense>
               </CardContent>
             </Card>
 
